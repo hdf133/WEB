@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Практическая работа № 5 — Массивы в JavaScript</title>
+</head>
+<body>
+
+    <h1>Практическая работа № 5. Использование массивов в JavaScript сценариях</h1>
+
+    <script>
+        document.write("<h3>Задача 1</h3>");
+        let arr1 = [];
+        arr1.push(1);
+        arr1.push("Компьютер");
+        arr1.push(true);
+        alert(arr1[0]);
+        alert(arr1[1]);
+        alert(arr1[2]);
+        document.write("Элементы выведены в alert: " + arr1.join(", ") + "<br><hr>");
+
+        document.write("<h3>Задача 2</h3>");
+        let arr2 = [];
+        for (let i = 1; i <= 10; i++) {
+            arr2.push(i);
+        }
+        document.write(arr2.join(" ") + "<br>");
+        document.write("Количество элементов: " + arr2.length + "<br><hr>");
+
+        document.write("<h3>Задача 3</h3>");
+        let groups = ["ПО-21", "ПО-31", "ПО-41"];
+        for (let i = 0; i < groups.length; i++) {
+            document.write(groups[i] + (i < groups.length - 1 ? " " : ""));
+        }
+        document.write("<br><hr>");
+
+        document.write("<h3>Задача 4</h3>");
+        let arr4 = [1, 2, 3, 4, 5];
+        let first = arr4[0];
+        let last = arr4[arr4.length - 1];
+        let count = arr4.length;
+        document.write("Значение первого элемента – " + first + "<br>");
+        document.write("Значение последнего элемента – " + last + "<br>");
+        document.write("Количество элементов – " + count + "<br><hr>");
+
+        document.write("<h3>Задача 5</h3>");
+        let techs = ["HTML", "CSS", "JavaScript"];
+        let joinedTechs = techs.join(", ");
+        document.write(joinedTechs + "<br><hr>");
+
+        document.write("<h3>Задача 6</h3>");
+        let arr6 = [1, 2, 3, 4, 5];
+        document.write("Исходный массив: " + arr6.join(" ") + "<br>");
+        arr6.push(6);
+        document.write("Измененный массив: " + arr6.join(" ") + "<br><hr>");
+
+        document.write("<h3>Задача 7</h3>");
+        let arr7 = [10, 20, 30, 40, 50];
+        document.write("Исходный массив: " + arr7.join(" ") + "<br>");
+        let removed7 = arr7.pop();
+        document.write("Удаленный элемент: " + removed7 + "<br>");
+        document.write("Полученный массив: " + arr7.join(" ") + "<br><hr>");
+
+        document.write("<h3>Задача 8</h3>");
+        let names = ["Иван", "Петр", "Анна"];
+        names.unshift("Мария");
+        document.write(names.join(" ") + "<br><hr>");
+
+        document.write("<h3>Задача 9</h3>");
+        let days = ["понедельник", "вторник", "среда", "четверг", "пятница"];
+        let removedDay = days.shift();
+        document.write("Удаленный день: " + removedDay + "<br>");
+        document.write("Оставшиеся дни: " + days.join(" ") + "<br>");
+        document.write("Количество: " + days.length + "<br><hr>");
+
+        document.write("<h3>Задача 10</h3>");
+        let arr10 = [15, 7, 23, 8, 42, 16];
+        let userInput = prompt("Задача 10. Введите число для поиска:");
+        if (arr10.includes(Number(userInput))) {
+            document.write("Число найдено!<br><hr>");
+        } else {
+            document.write("Число не найдено!<br><hr>");
+        }
+
+        document.write("<h3>Задача 11</h3>");
+        let arr11 = [5, 10, 15, 20, 25];
+        let sum = 0;
+        for (let i = 0; i < arr11.length; i++) {
+            sum += arr11[i];
+        }
+        document.write("Сумма элементов: " + sum + "<br><hr>");
+
+        document.write("<h3>Задача 12</h3>");
+        let arr12 = [12, 45, 7, 23, 89, 34];
+        let max = arr12[0];
+        for (let i = 1; i < arr12.length; i++) {
+            if (arr12[i] > max) {
+                max = arr12[i];
+            }
+        }
+        document.write("Максимальный элемент: " + max);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+</head>
+
+<body>
+    <script>
+        const salaries = {
+            John: 1000,
+            Ann: 1600,
+            Pete: 1300
+        };
+
+        let totalSalary = 0;
+        for (let employee in salaries) {
+            totalSalary += salaries[employee];
+        }
+
+        console.log("Сумма зарплат: " + totalSalary);
+    </script>
+</body>
+
+</html>

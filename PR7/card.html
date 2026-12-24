@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карточка товара — Практическая работа № 7</title>
+    <style>
+        .card {
+            width: 550px;
+            height: 250px;
+            border: 1px solid gray;
+            padding: 15px;
+            background-color: lightgray;
+            position: relative;
+        }
+
+        .card-image {
+            position: relative;
+            width: 150px;
+            height: 120px;
+            background-color: lightblue;
+            z-index: 1;
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: red;
+            color: white;
+            padding: 5px;
+            z-index: 2;
+        }
+
+        .badge2 {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: green;
+            color: white;
+            padding: 5px;
+            z-index: 2;
+        }
+
+        .decor {
+            position: absolute;
+            top: 95px;
+            left: 125px;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(0, 0, 255, 0.4);
+            z-index: 2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="card-image"></div>
+        <h2>Ноутбук Pro 15</h2>
+        <p>Мощный и лёгкий ноутбук с 15-дюймовым экраном для работы, учёбы и повседневных задач.</p>
+        <div class="badge">Новинка</div>
+        <div class="badge2">Популярно</div>
+        <div class="decor"></div>
+    </div>
+</body>
+
+</html>

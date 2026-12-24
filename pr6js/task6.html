@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+</head>
+
+<body>
+    <script>
+        const student = {
+            name: "Иван",
+            group: "ПО-21",
+            grades: {
+                JavaScript: 5,
+                HTML: 4,
+                CSS: 3,
+                Database: 5
+            }
+        };
+
+        console.log("Студент: " + student.name);
+        console.log("Группа: " + student.group);
+        console.log("");
+
+        console.log("Оценки:");
+        for (let subject in student.grades) {
+            console.log(subject + ": " + student.grades[subject]);
+        }
+        console.log("");
+
+        let sum = 0;
+        let count = 0;
+        for (let subject in student.grades) {
+            sum += student.grades[subject];
+            count++;
+        }
+        let average = sum / count;
+        console.log("Средний балл: " + average);
+        console.log("");
+
+        student.grades.Python = 4;
+        student.grades.CSS = 5;
+
+        let subjectsCount = Object.keys(student.grades).length;
+        console.log("Количество предметов: " + subjectsCount);
+        console.log("");
+
+        console.log("Обновлённые оценки:");
+        for (let subject in student.grades) {
+            console.log(subject + ": " + student.grades[subject]);
+        }
+        console.log("");
+
+        let newSum = 0;
+        let newCount = 0;
+        for (let subject in student.grades) {
+            newSum += student.grades[subject];
+            newCount++;
+        }
+        let newAverage = newSum / newCount;
+        console.log("Новый средний балл: " + newAverage);
+
+        if (newAverage >= 4.5) {
+            console.log("Отличная успеваемость!");
+        } else {
+            console.log("Есть над чем работать!");
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,2275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JavaStart — Курсы Java-разработки</title>
+
+    <meta name="description"
+          content="Изучите Java с нуля. Онлайн-курс Java-разработки с практикой, проектами и поддержкой наставника.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --blue: #5038f5;
+            --blue-dark: #3923d6;
+            --black: #161622;
+            --white: #ffffff;
+            --gray: #666678;
+            --light: #f5f5fb;
+            --green: #c5fa69;
+            --purple: #e9e5ff;
+            --border: #e5e5ee;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            color: var(--black);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(1200px, 90%);
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 105px 0;
+        }
+
+        .section-label {
+            display: inline-block;
+            color: var(--blue);
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+        }
+
+        h2 {
+            font-size: clamp(34px, 4.5vw, 58px);
+            line-height: 1.12;
+            letter-spacing: -2px;
+            font-weight: 800;
+        }
+
+        .section-description {
+            color: var(--gray);
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 620px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 18px 30px;
+            background: var(--blue);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--blue-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px #5038f530;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--black);
+            border: 1px solid #d5d5e0;
+        }
+
+        .btn-outline:hover {
+            color: var(--blue);
+            background: var(--purple);
+            border-color: var(--purple);
+        }
+
+        .btn-green {
+            background: var(--green);
+            color: var(--black);
+        }
+
+        .btn-green:hover {
+            background: #b2ef47;
+        }
+
+        /* Шапка сайта */
+
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .navbar {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo-icon {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            background: var(--blue);
+            color: white;
+            border-radius: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 18px;
+        }
+
+        .logo span {
+            color: var(--blue);
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        nav a {
+            font-weight: 600;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--blue);
+        }
+
+        .header-btn {
+            padding: 13px 23px;
+            font-size: 14px;
+        }
+
+        .menu-btn {
+            display: none;
+            border: none;
+            background: transparent;
+            font-size: 28px;
+        }
+
+        /* Главный экран */
+
+        .hero {
+            position: relative;
+            padding: 95px 0 85px;
+            background:
+                radial-gradient(ellipse at 90% 45%, #e7e1ff 0%, transparent 46%),
+                #fafaff;
+        }
+
+        .hero-wrapper {
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            border-radius: 50px;
+            padding: 10px 17px;
+            background: var(--purple);
+            color: var(--blue);
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 26px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--blue);
+        }
+
+        h1 {
+            font-size: clamp(48px, 5.4vw, 77px);
+            font-weight: 800;
+            letter-spacing: -3.5px;
+            line-height: 1.08;
+        }
+
+        h1 span {
+            color: var(--blue);
+        }
+
+        .hero-text p {
+            font-size: 19px;
+            line-height: 1.7;
+            color: var(--gray);
+            margin: 25px 0 34px;
+            max-width: 550px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .hero-note {
+            margin-top: 25px;
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+            color: var(--gray);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .hero-note span::before {
+            content: '✓';
+            color: var(--blue);
+            margin-right: 6px;
+            font-weight: 800;
+        }
+
+        /* Окно редактора кода */
+
+        .editor-wrap {
+            position: relative;
+            padding: 35px 0;
+            min-width: 0;
+        }
+
+        .editor-wrap::before {
+            content: '';
+            position: absolute;
+            inset: 0 -25px;
+            background-image: radial-gradient(#a99bf8 1.2px, transparent 1.2px);
+            background-size: 23px 23px;
+            opacity: 0.5;
+            border-radius: 45px;
+        }
+
+        .editor {
+            position: relative;
+            background: #191925;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 30px 65px #21145335;
+            transform: rotate(2deg);
+            transition: 0.4s;
+        }
+
+        .editor:hover {
+            transform: rotate(0deg);
+        }
+
+        .editor-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 19px 22px;
+            background: #242432;
+        }
+
+        .circle {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .red { background: #ff635e; }
+        .yellow { background: #ffbd44; }
+        .green { background: #28ca41; }
+
+        .filename {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: #bbbace;
+            margin-left: 17px;
+        }
+
+        .code {
+            padding: 29px 22px;
+            font: 13px/2 'JetBrains Mono', monospace;
+            color: #edeafa;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .keyword { color: #c89bff; }
+        .class-name { color: #75d6ff; }
+        .string { color: #c5fa69; }
+        .method { color: #ffd698; }
+        .comment { color: #87869d; }
+
+        .editor-bottom {
+            padding: 20px 22px;
+            border-top: 1px solid #343448;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .run-btn {
+            padding: 10px 19px;
+            background: var(--green);
+            color: var(--black);
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .run-btn:hover {
+            background: #aff144;
+        }
+
+        .terminal {
+            color: #9b99b2;
+            font: 12px/1.6 'JetBrains Mono', monospace;
+        }
+
+        .floating-tag {
+            position: absolute;
+            z-index: 2;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 14px;
+            font-weight: 800;
+            box-shadow: 0 15px 35px #29234920;
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        .tag-top {
+            top: -2px;
+            right: -15px;
+            color: var(--blue);
+        }
+
+        .tag-bottom {
+            left: -25px;
+            bottom: -5px;
+            background: var(--green);
+            font-size: 15px;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-9px); }
+        }
+
+        /* Параметры курса */
+
+        .stats {
+            padding: 36px 0;
+            background: var(--blue);
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .stat {
+            text-align: center;
+            padding: 13px;
+            border-right: 1px solid #ffffff45;
+        }
+
+        .stat:last-child {
+            border: none;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 37px;
+            letter-spacing: -1px;
+            margin-bottom: 5px;
+        }
+
+        .stat p {
+            font-size: 15px;
+            color: #dfdafe;
+        }
+
+        /* Преимущества */
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 23px;
+            margin-top: 48px;
+        }
+
+        .advantage-card {
+            padding: 35px;
+            border-radius: 22px;
+            background: var(--light);
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-7px);
+            border-color: #d3caff;
+            box-shadow: 0 15px 35px #33217b0d;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            display: grid;
+            place-items: center;
+            background: var(--purple);
+            border-radius: 17px;
+            color: var(--blue);
+            font: 700 23px 'JetBrains Mono', monospace;
+            margin-bottom: 25px;
+        }
+
+        .advantage-card:nth-child(2) .card-icon {
+            background: #e2fbc1;
+            color: #46730b;
+        }
+
+        .advantage-card:nth-child(3) .card-icon {
+            background: #ffe6ce;
+            color: #e66b16;
+        }
+
+        .advantage-card h3 {
+            font-size: 23px;
+            margin-bottom: 12px;
+            letter-spacing: -0.6px;
+        }
+
+        .advantage-card p {
+            font-size: 16px;
+            line-height: 1.75;
+            color: var(--gray);
+        }
+
+        /* Для кого курс */
+
+        .audience {
+            background: var(--light);
+        }
+
+        .audience-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .audience-image {
+            min-height: 480px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 26px;
+            background: #ded8ff;
+        }
+
+        .audience-image img {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            object-fit: cover;
+        }
+
+        .image-label {
+            position: absolute;
+            bottom: 25px;
+            left: 25px;
+            background: var(--green);
+            padding: 16px 23px;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .audience-item {
+            padding: 23px 0;
+            border-bottom: 1px solid #dddde8;
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+        }
+
+        .audience-number {
+            color: var(--blue);
+            font: 700 17px 'JetBrains Mono', monospace;
+            padding-top: 3px;
+        }
+
+        .audience-item h3 {
+            margin-bottom: 7px;
+            font-size: 20px;
+        }
+
+        .audience-item p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Программа обучения */
+
+        .program {
+            background: var(--black);
+            color: white;
+        }
+
+        .program .section-label {
+            color: var(--green);
+        }
+
+        .program .section-description {
+            color: #b6b6c9;
+        }
+
+        .modules {
+            margin-top: 45px;
+        }
+
+        details {
+            border-bottom: 1px solid #3b3b4d;
+        }
+
+        summary {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            cursor: pointer;
+            padding: 27px 0;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: '+';
+            margin-left: auto;
+            font-size: 28px;
+            font-weight: 400;
+            flex-shrink: 0;
+        }
+
+        details[open] summary::after {
+            content: '−';
+        }
+
+        .module-number {
+            font: 500 15px 'JetBrains Mono', monospace;
+            color: var(--green);
+            flex-shrink: 0;
+        }
+
+        .module-content {
+            padding: 0 20px 30px 48px;
+            color: #bdbdcf;
+            line-height: 2;
+            font-size: 16px;
+        }
+
+        .module-content ul {
+            padding-left: 18px;
+        }
+
+        .module-content li::marker {
+            color: var(--green);
+        }
+
+        .technology-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 40px;
+        }
+
+        .technology {
+            border: 1px solid #424257;
+            background: #242435;
+            color: #deddf1;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font: 500 14px 'JetBrains Mono', monospace;
+        }
+
+        /* Проекты */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 45px;
+        }
+
+        .project-card {
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 30px #1e19450f;
+        }
+
+        .project-cover {
+            height: 195px;
+            display: grid;
+            place-items: center;
+            background: var(--purple);
+            color: var(--blue);
+            font: 700 42px 'JetBrains Mono', monospace;
+            letter-spacing: -3px;
+        }
+
+        .project-card:nth-child(2) .project-cover {
+            background: #e4fac3;
+            color: #3b701b;
+        }
+
+        .project-card:nth-child(3) .project-cover {
+            background: #1c1c2b;
+            color: var(--green);
+        }
+
+        .project-info {
+            padding: 27px;
+        }
+
+        .project-info h3 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .project-info p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* Тарифы */
+
+        .pricing {
+            background: var(--light);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 50px;
+            align-items: stretch;
+        }
+
+        .price-card {
+            background: white;
+            border-radius: 23px;
+            padding: 35px 30px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 1px solid var(--border);
+        }
+
+        .price-card.featured {
+            background: var(--blue);
+            color: white;
+            border-color: var(--blue);
+        }
+
+        .popular {
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            background: var(--green);
+            color: var(--black);
+            border-radius: 40px;
+            padding: 7px 16px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .price-card h3 {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .price-caption {
+            font-size: 14px;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        .featured .price-caption {
+            color: #ded9ff;
+        }
+
+        .price-card ul {
+            list-style: none;
+            margin: 28px 0 35px;
+            flex-grow: 1;
+        }
+
+        .price-card li {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            line-height: 1.5;
+            font-size: 15px;
+        }
+
+        .price-card li::before {
+            content: '✓';
+            color: var(--blue);
+            font-weight: 800;
+        }
+
+        .featured li::before {
+            color: var(--green);
+        }
+
+        .price-card .btn {
+            width: 100%;
+        }
+
+        /* Частые вопросы */
+
+        .faq-wrapper {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .faq h2 {
+            margin-bottom: 35px;
+        }
+
+        .faq details {
+            border-color: var(--border);
+        }
+
+        .faq summary {
+            font-size: 19px;
+        }
+
+        .faq summary::after {
+            color: var(--blue);
+        }
+
+        .faq-answer {
+            color: var(--gray);
+            line-height: 1.8;
+            padding: 0 30px 25px 0;
+        }
+
+        /* Форма записи */
+
+        .contact {
+            background: var(--blue);
+            color: white;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 0.85fr;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .contact .section-label {
+            color: var(--green);
+        }
+
+        .contact h2 span {
+            color: var(--green);
+        }
+
+        .contact-description {
+            margin-top: 25px;
+            font-size: 18px;
+            line-height: 1.7;
+            color: #e0dcff;
+        }
+
+        .contact-form {
+            background: white;
+            border-radius: 24px;
+            padding: 35px;
+            color: var(--black);
+        }
+
+        .contact-form h3 {
+            font-size: 25px;
+            margin-bottom: 23px;
+        }
+
+        .contact-form label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            margin: 14px 0 7px;
+        }
+
+        .contact-form input,
+        .contact-form select {
+            padding: 15px 17px;
+            border-radius: 10px;
+            border: 1px solid #dddde8;
+            outline: none;
+            width: 100%;
+            background: #fafafe;
+            color: var(--black);
+            font: inherit;
+            font-size: 15px;
+        }
+
+        .contact-form input:focus,
+        .contact-form select:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px #5038f515;
+        }
+
+        .contact-form .btn {
+            margin-top: 22px;
+            width: 100%;
+        }
+
+        .form-note {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 14px;
+            line-height: 1.6;
+        }
+
+        #formMessage {
+            font-size: 14px;
+            color: var(--blue);
+            margin-top: 13px;
+            font-weight: 700;
+        }
+
+        /* Подвал */
+
+        footer {
+            background: #141421;
+            color: white;
+            padding: 50px 0 25px;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding-bottom: 40px;
+        }
+
+        footer .logo span {
+            color: #a999ff;
+        }
+
+        .footer-description {
+            margin-top: 15px;
+            color: #a6a5b9;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            font-size: 14px;
+            color: #b9b8ca;
+        }
+
+        .footer-links strong {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .footer-links a:hover {
+            color: var(--green);
+        }
+
+        .copyright {
+            border-top: 1px solid #303042;
+            padding-top: 25px;
+            color: #9695aa;
+            font-size: 13px;
+        }
+
+        /* Анимация появления */
+
+        .js .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.75s, transform 0.75s;
+        }
+
+        .js .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Адаптация под планшет */
+
+        @media (max-width: 1000px) {
+            .hero-wrapper,
+            .audience-wrapper,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .hero-text {
+                text-align: center;
+            }
+
+            .hero-text p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons,
+            .hero-note {
+                justify-content: center;
+            }
+
+            .editor-wrap {
+                width: min(580px, 95%);
+                margin: 0 auto;
+            }
+
+            .advantages-grid,
+            .projects-grid,
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav {
+                gap: 18px;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            .header-btn {
+                display: none;
+            }
+
+            .contact-form {
+                max-width: 650px;
+            }
+        }
+
+        /* Адаптация под смартфон */
+
+        @media (max-width: 700px) {
+            section {
+                padding: 70px 0;
+            }
+
+            .navbar {
+                min-height: 70px;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 25px;
+                box-shadow: 0 15px 30px #00000010;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 22px;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            nav a {
+                font-size: 16px;
+            }
+
+            .hero {
+                padding: 65px 0;
+            }
+
+            h1 {
+                font-size: clamp(39px, 10vw, 56px);
+                letter-spacing: -2px;
+            }
+
+            h2 {
+                letter-spacing: -1.3px;
+            }
+
+            .hero-text p {
+                font-size: 16px;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .hero-note {
+                gap: 12px;
+                font-size: 12px;
+            }
+
+            .editor {
+                transform: none;
+            }
+
+            .code {
+                padding: 23px 13px;
+                font-size: 11px;
+            }
+
+            .editor-wrap::before {
+                inset: 0 -8px;
+            }
+
+            .floating-tag {
+                font-size: 12px;
+                padding: 12px;
+            }
+
+            .tag-top {
+                right: -8px;
+            }
+
+            .tag-bottom {
+                left: -8px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px 0;
+            }
+
+            .stat:nth-child(2) {
+                border: none;
+            }
+
+            .stat strong {
+                font-size: 29px;
+            }
+
+            .stat p {
+                font-size: 13px;
+            }
+
+            .advantages-grid,
+            .projects-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .audience-image {
+                min-height: 340px;
+            }
+
+            summary {
+                font-size: 17px;
+                gap: 13px;
+            }
+
+            .module-content {
+                padding-left: 15px;
+            }
+
+            .faq summary {
+                font-size: 17px;
+            }
+
+            .contact-form {
+                padding: 25px 20px;
+            }
+
+            .footer-top {
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .js .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ШАПКА -->
+
+<header>
+    <div class="container navbar">
+
+        <a href="#home" class="logo">
+            <div class="logo-icon">&lt;/&gt;</div>
+            <div>Java<span>Start</span></div>
+        </a>
+
+        <nav id="navigation">
+            <a href="#about">О курсе</a>
+            <a href="#program">Программа</a>
+            <a href="#projects">Проекты</a>
+            <a href="#pricing">Стоимость</a>
+            <a href="#faq">FAQ</a>
+        </nav>
+
+        <a href="#contact" class="btn header-btn">
+            Записаться
+        </a>
+
+        <button class="menu-btn"
+                id="menuButton"
+                aria-label="Открыть меню"
+                aria-controls="navigation"
+                aria-expanded="false">
+            ☰
+        </button>
+
+    </div>
+</header>
+
+<main>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+
+    <section class="hero" id="home">
+
+        <div class="container hero-wrapper">
+
+            <div class="hero-text">
+
+                <div class="hero-badge">
+                    <span class="status-dot"></span>
+                    Онлайн-курс с нуля
+                </div>
+
+                <h1>
+                    Стань<br>
+                    <span>Java-</span><br>
+                    разработчиком
+                </h1>
+
+                <p>
+                    Освой программирование с нуля за 6 месяцев.
+                    Научись создавать приложения, работать с базами
+                    данных и разрабатывать серверную часть веб-сервисов.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#contact" class="btn">
+                        Начать обучение →
+                    </a>
+
+                    <a href="#program" class="btn btn-outline">
+                        Программа курса
+                    </a>
+
+                </div>
+
+                <div class="hero-note">
+                    <span>Без опыта</span>
+                    <span>Онлайн-формат</span>
+                    <span>Поддержка наставника</span>
+                </div>
+
+            </div>
+
+            <div class="editor-wrap">
+
+                <div class="floating-tag tag-top">
+                    ☕ Java 21
+                </div>
+
+                <div class="editor">
+
+                    <div class="editor-top">
+                        <div class="circle red"></div>
+                        <div class="circle yellow"></div>
+                        <div class="circle green"></div>
+
+                        <span class="filename">Main.java</span>
+                    </div>
+
+<pre class="code"><span class="comment">// Твоя первая программа</span>
+
+<span class="keyword">public class</span> <span class="class-name">Main</span> {
+
+  <span class="keyword">public static void</span> <span class="method">main</span>(
+      <span class="class-name">String</span>[] args) {
+
+    <span class="class-name">String</span> name = <span class="string">"Java Developer"</span>;
+
+    <span class="class-name">System</span>.out.<span class="method">println</span>(
+        <span class="string">"Hello, "</span> + name + <span class="string">"!"</span>
+    );
+  }
+}</pre>
+
+                    <div class="editor-bottom">
+
+                        <div class="terminal"
+                             id="terminal"
+                             aria-live="polite">
+                            &gt; Готово к запуску
+                        </div>
+
+                        <button class="run-btn" id="runCode">
+                            ▶ Run
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="floating-tag tag-bottom">
+                    ✓ Первый шаг в IT
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ПАРАМЕТРЫ КУРСА -->
+
+    <section class="stats">
+
+        <div class="container stats-grid">
+
+            <div class="stat">
+                <strong>6 месяцев</strong>
+                <p>Продолжительность</p>
+            </div>
+
+            <div class="stat">
+                <strong>120+</strong>
+                <p>Практических заданий</p>
+            </div>
+
+            <div class="stat">
+                <strong>3 проекта</strong>
+                <p>Для портфолио</p>
+            </div>
+
+            <div class="stat">
+                <strong>8 модулей</strong>
+                <p>Программы обучения</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- О КУРСЕ -->
+
+    <section id="about">
+
+        <div class="container reveal">
+
+            <span class="section-label">01 / О курсе</span>
+
+            <h2>От первой строки кода<br>до своего приложения</h2>
+
+            <p class="section-description">
+                Последовательно изучайте Java, закрепляйте знания
+                на практике и создавайте проекты, которые можно
+                показать будущему работодателю.
+            </p>
+
+            <div class="advantages-grid">
+
+                <article class="advantage-card">
+
+                    <div class="card-icon">&lt;/&gt;</div>
+
+                    <h3>Много практики</h3>
+
+                    <p>
+                        Пишите код с первого занятия.
+                        Решайте задачи, исправляйте ошибки
+                        и создавайте собственные приложения.
+                    </p>
+
+                </article>
+
+                <article class="advantage-card">
+
+                    <div class="card-icon">{ }</div>
+
+                    <h3>Помощь наставника</h3>
+
+                    <p>
+                        Получайте обратную связь по домашним
+                        заданиям и разбирайте сложные темы
+                        вместе с преподавателем.
+                    </p>
+
+                </article>
+
+                <article class="advantage-card">
+
+                    <div class="card-icon">↗</div>
+
+                    <h3>Подготовка к карьере</h3>
+
+                    <p>
+                        Соберите портфолио, оформите GitHub,
+                        подготовьте резюме и познакомьтесь
+                        с форматом технических собеседований.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ДЛЯ КОГО -->
+
+    <section class="audience">
+
+        <div class="container audience-wrapper reveal">
+
+            <div class="audience-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85"
+                    alt="Обучение программированию за ноутбуком"
+                    loading="lazy">
+
+                <div class="image-label">
+                    Учись из любой точки мира
+                </div>
+
+            </div>
+
+            <div>
+
+                <span class="section-label">02 / Для кого</span>
+
+                <h2>Этот курс<br>подойдёт тебе</h2>
+
+                <div class="audience-item">
+
+                    <span class="audience-number">01.</span>
+
+                    <div>
+                        <h3>Если ты новичок</h3>
+                        <p>
+                            Начни изучать программирование
+                            с базовых понятий. Предварительные
+                            знания не требуются.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="audience-item">
+
+                    <span class="audience-number">02.</span>
+
+                    <div>
+                        <h3>Если ты студент</h3>
+                        <p>
+                            Дополни теоретические знания
+                            практическим опытом разработки
+                            современных приложений.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="audience-item">
+
+                    <span class="audience-number">03.</span>
+
+                    <div>
+                        <h3>Если хочешь сменить профессию</h3>
+                        <p>
+                            Освой новое направление,
+                            совмещая обучение с основной
+                            работой или учёбой.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ПРОГРАММА КУРСА -->
+
+    <section class="program" id="program">
+
+        <div class="container reveal">
+
+            <span class="section-label">03 / Программа</span>
+
+            <h2>Чему ты научишься?</h2>
+
+            <p class="section-description">
+                Восемь последовательных модулей — от основ
+                синтаксиса Java до разработки собственного
+                серверного приложения.
+            </p>
+
+            <div class="modules">
+
+                <details open>
+
+                    <summary>
+                        <span class="module-number">01</span>
+                        Введение в Java
+                    </summary>
+
+                    <div class="module-content">
+                        <ul>
+                            <li>Установка JDK и IntelliJ IDEA</li>
+                            <li>Первая программа Hello World</li>
+                            <li>Переменные и типы данных</li>
+                            <li>Условные операторы и циклы</li>
+                            <li>Массивы и методы</li>
+                        </ul>
+                    </div>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        <span class="module-number">02</span>
+                        Объектно-ориентированное программирование
+                    </summary>
+
+                    <div class="module-content">
+                        <ul>
+                            <li>Классы и объекты</li>
+                            <li>Конструкторы</li>
+                            <li>Инкапсуляция и наследование</li>
+                            <li>Полиморфизм и абстракция</li>
+                            <li>Интерфейсы</li>
+                        </ul>
+                    </div>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        <span class="module-number">03</span>
+                        Java Core
+                    </summary>
+
+                    <div class="module-content">
+                        <ul>
+                            <li>Collections Framework</li>
+                            <li>Generics и исключения</li>
+                            <li>Работа с файлами</li>
+                            <li>Lambda-выражения</li>
+                            <li>Stream API</li>
+                            <li>Основы многопоточности</li>
+                        </ul>
+                    </div>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        <span class="module-number">04</span>
+                        Git, GitHub и инструменты разработки
+                    </summary>
+
+                    <div class="module-content">
+                        <ul>
+                            <li>Система контроля версий Git</li>
+                            <li>Создание репозиториев</li>
+                            <li>Работа с ветками</li>
+                            <li>Pull Request и Code Review</li>
+                            <li>Сборка проектов с Maven</li>
+                        </ul>
+                    </div>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        <span class="module-number">05</span>
+                        Базы данных и SQL
+                    </summary>
+
+                    <div class="module-content">
+                        <ul>
+                            <li>Реляционные базы данных</li>
+                            <li>PostgreSQL</li>
+                            <li>SQL-запросы и JOIN</li>
+                            <li>Работа с JDBC</li>
+                            <li>Hibernate и JPA</li>
+                        </ul>
+                    </div>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        <span class="module-number">06</span>
+                        Spring и Spring Boot
+                    </summary>
+
+                    <div class="module-content">
+                        <ul>
+                            <li>Основы Spring Framework</li>
+                            <li>Dependency Injection</li>
+                            <li>Создание REST API</li>
+                            <li>Spring Data JPA</li>
+                            <li>Валидация данных</li>
+                        </ul>
+                    </div>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        <span class="module-number">07</span>
+                        Тестирование и Docker
+                    </summary>
+
+                    <div class="module-content">
+                        <ul>
+                            <li>Модульное тестирование</li>
+                            <li>JUnit 5 и Mockito</li>
+                            <li>Интеграционные тесты</li>
+                            <li>Основы контейнеризации</li>
+                            <li>Запуск приложения в Docker</li>
+                        </ul>
+                    </div>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        <span class="module-number">08</span>
+                        Дипломный проект и подготовка к работе
+                    </summary>
+
+                    <div class="module-content">
+                        <ul>
+                            <li>Проектирование приложения</li>
+                            <li>Разработка собственного сервиса</li>
+                            <li>Подготовка документации</li>
+                            <li>Оформление портфолио</li>
+                            <li>Подготовка к собеседованию</li>
+                        </ul>
+                    </div>
+
+                </details>
+
+            </div>
+
+            <div class="technology-list">
+                <span class="technology">Java</span>
+                <span class="technology">Spring Boot</span>
+                <span class="technology">PostgreSQL</span>
+                <span class="technology">Hibernate</span>
+                <span class="technology">Git</span>
+                <span class="technology">Docker</span>
+                <span class="technology">Maven</span>
+                <span class="technology">JUnit</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ПРОЕКТЫ -->
+
+    <section id="projects">
+
+        <div class="container reveal">
+
+            <span class="section-label">04 / Практика</span>
+
+            <h2>Твои будущие проекты</h2>
+
+            <p class="section-description">
+                За время обучения ты создашь три приложения,
+                которые станут основой твоего портфолио.
+            </p>
+
+            <div class="projects-grid">
+
+                <article class="project-card">
+
+                    <div class="project-cover">
+                        01 / $
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Финансовый трекер</h3>
+                        <p>
+                            Консольное приложение для учёта
+                            расходов, доходов и анализа
+                            личного бюджета.
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="project-card">
+
+                    <div class="project-cover">
+                        02 / ✓
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Менеджер задач</h3>
+                        <p>
+                            Приложение для создания задач,
+                            управления статусами и хранения
+                            информации в PostgreSQL.
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="project-card">
+
+                    <div class="project-cover">
+                        03 / API
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Интернет-магазин</h3>
+                        <p>
+                            Серверная часть интернет-магазина
+                            с каталогом товаров, корзиной
+                            и оформлением заказов.
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- СТОИМОСТЬ -->
+
+    <section class="pricing" id="pricing">
+
+        <div class="container reveal">
+
+            <span class="section-label">05 / Стоимость</span>
+
+            <h2>Выбери свой формат</h2>
+
+            <p class="section-description">
+                Обучайся самостоятельно или получай
+                дополнительную поддержку наставника.
+            </p>
+
+            <div class="pricing-grid">
+
+                <article class="price-card">
+
+                    <h3>Базовый</h3>
+
+                    <div class="price">19 900 ₽</div>
+
+                    <div class="price-caption">
+                        За весь курс
+                    </div>
+
+                    <ul>
+                        <li>8 модулей обучения</li>
+                        <li>Доступ к видеоурокам</li>
+                        <li>Практические задания</li>
+                        <li>Учебные материалы</li>
+                        <li>Доступ к общему чату</li>
+                    </ul>
+
+                    <a href="#contact"
+                       class="btn btn-outline tariff-btn"
+                       data-tariff="Базовый">
+                        Выбрать тариф
+                    </a>
+
+                </article>
+
+                <article class="price-card featured">
+
+                    <div class="popular">
+                        Рекомендуем
+                    </div>
+
+                    <h3>Стандарт</h3>
+
+                    <div class="price">34 900 ₽</div>
+
+                    <div class="price-caption">
+                        За весь курс
+                    </div>
+
+                    <ul>
+                        <li>Всё из тарифа «Базовый»</li>
+                        <li>Проверка домашних заданий</li>
+                        <li>Поддержка наставника</li>
+                        <li>Разбор ошибок в коде</li>
+                        <li>Помощь с дипломным проектом</li>
+                        <li>Сертификат об окончании</li>
+                    </ul>
+
+                    <a href="#contact"
+                       class="btn btn-green tariff-btn"
+                       data-tariff="Стандарт">
+                        Выбрать тариф →
+                    </a>
+
+                </article>
+
+                <article class="price-card">
+
+                    <h3>Профи</h3>
+
+                    <div class="price">59 900 ₽</div>
+
+                    <div class="price-caption">
+                        За весь курс
+                    </div>
+
+                    <ul>
+                        <li>Всё из тарифа «Стандарт»</li>
+                        <li>Индивидуальный наставник</li>
+                        <li>Персональные консультации</li>
+                        <li>Помощь в составлении резюме</li>
+                        <li>Пробное собеседование</li>
+                        <li>Карьерная консультация</li>
+                    </ul>
+
+                    <a href="#contact"
+                       class="btn btn-outline tariff-btn"
+                       data-tariff="Профи">
+                        Выбрать тариф
+                    </a>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FAQ -->
+
+    <section class="faq" id="faq">
+
+        <div class="container faq-wrapper reveal">
+
+            <span class="section-label">06 / FAQ</span>
+
+            <h2>Частые вопросы</h2>
+
+            <details>
+
+                <summary>
+                    Можно ли начать обучение с нуля?
+                </summary>
+
+                <p class="faq-answer">
+                    Да. Курс начинается с установки необходимых
+                    программ и изучения базовых понятий.
+                    Опыт программирования не требуется.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Сколько времени нужно уделять занятиям?
+                </summary>
+
+                <p class="faq-answer">
+                    Рекомендуем выделять от 8 до 12 часов
+                    в неделю на просмотр уроков, выполнение
+                    заданий и работу над проектами.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Какой компьютер нужен для обучения?
+                </summary>
+
+                <p class="faq-answer">
+                    Подойдёт современный компьютер или ноутбук
+                    с Windows, macOS или Linux. Рекомендуется
+                    от 8 ГБ оперативной памяти, желательно 16 ГБ
+                    для комфортной работы с Docker.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Можно ли совмещать обучение с работой?
+                </summary>
+
+                <p class="faq-answer">
+                    Да. Видеоуроки можно смотреть в удобное
+                    время, а практические задания выполнять
+                    в соответствии с учебным планом.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Получу ли я сертификат?
+                </summary>
+
+                <p class="faq-answer">
+                    На тарифах «Стандарт» и «Профи» после
+                    выполнения обязательных заданий и защиты
+                    итогового проекта предусмотрен сертификат
+                    об окончании курса.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Помогаете ли вы с трудоустройством?
+                </summary>
+
+                <p class="faq-answer">
+                    На тарифе «Профи» предусмотрена помощь
+                    с резюме, портфолио и подготовкой
+                    к техническому собеседованию.
+                    Трудоустройство не гарантируется.
+                </p>
+
+            </details>
+
+        </div>
+
+    </section>
+
+    <!-- ФОРМА ОБРАТНОЙ СВЯЗИ -->
+
+    <section class="contact" id="contact">
+
+        <div class="container contact-wrapper reveal">
+
+            <div>
+
+                <span class="section-label">
+                    07 / Запись на курс
+                </span>
+
+                <h2>
+                    Начни свой путь
+                    <span>в Java</span>
+                    уже сегодня
+                </h2>
+
+                <p class="contact-description">
+                    Оставь заявку на бесплатную консультацию.
+                    Расскажем о программе курса, ответим
+                    на вопросы и поможем подобрать
+                    подходящий формат обучения.
+                </p>
+
+            </div>
+
+            <form class="contact-form" id="contactForm">
+
+                <h3>Запись на консультацию</h3>
+
+                <label for="name">Ваше имя</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Александр"
+                    autocomplete="name"
+                    required>
+
+                <label for="phone">Телефон</label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="+7 (999) 123-45-67"
+                    autocomplete="tel"
+                    pattern="[0-9+() \-]{7,25}"
+                    required>
+
+                <label for="email">Электронная почта</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="example@mail.ru"
+                    autocomplete="email"
+                    required>
+
+                <label for="tariff">Тариф</label>
+
+                <select id="tariff" name="tariff">
+
+                    <option>Нужна консультация</option>
+                    <option>Базовый</option>
+                    <option>Стандарт</option>
+                    <option>Профи</option>
+
+                </select>
+
+                <button class="btn" type="submit">
+                    Оставить заявку →
+                </button>
+
+                <p class="form-note">
+                    Для отправки заявки откроется
+                    ваше почтовое приложение.
+                </p>
+
+                <p id="formMessage" role="status"></p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- ПОДВАЛ -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-top">
+
+            <div>
+
+                <a href="#home" class="logo">
+
+                    <div class="logo-icon">&lt;/&gt;</div>
+
+                    <div>Java<span>Start</span></div>
+
+                </a>
+
+                <p class="footer-description">
+                    Онлайн-школа Java-разработки
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <strong>Навигация</strong>
+
+                <a href="#about">О курсе</a>
+                <a href="#program">Программа</a>
+                <a href="#projects">Проекты</a>
+                <a href="#pricing">Стоимость</a>
+
+            </div>
+
+            <div class="footer-links">
+
+                <strong>Контакты</strong>
+
+                <a href="mailto:hello@example.com">
+                    hello@example.com
+                </a>
+
+                <a href="#contact">
+                    Бесплатная консультация
+                </a>
+
+                <a href="#faq">
+                    Частые вопросы
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 JavaStart. Все права защищены.
+        </div>
+
+    </div>
+
+</footer>
+
+<script>
+    // Мобильное меню
+
+    const menuButton = document.getElementById('menuButton');
+    const navigation = document.getElementById('navigation');
+
+    menuButton.addEventListener('click', () => {
+
+        const isOpen = navigation.classList.toggle('active');
+
+        menuButton.textContent = isOpen ? '✕' : '☰';
+
+        menuButton.setAttribute('aria-expanded', isOpen);
+
+        menuButton.setAttribute(
+            'aria-label',
+            isOpen ? 'Закрыть меню' : 'Открыть меню'
+        );
+
+    });
+
+    navigation.querySelectorAll('a').forEach(link => {
+
+        link.addEventListener('click', () => {
+
+            navigation.classList.remove('active');
+
+            menuButton.textContent = '☰';
+
+            menuButton.setAttribute('aria-expanded', 'false');
+
+            menuButton.setAttribute('aria-label', 'Открыть меню');
+
+        });
+
+    });
+
+    // Демонстрация запуска Java-кода
+
+    const runButton = document.getElementById('runCode');
+    const terminal = document.getElementById('terminal');
+
+    runButton.addEventListener('click', () => {
+
+        runButton.disabled = true;
+
+        terminal.style.color = '#ffd698';
+        terminal.textContent = '> Компиляция...';
+
+        setTimeout(() => {
+
+            terminal.style.color = '#c5fa69';
+            terminal.textContent = '> Hello, Java Developer!';
+
+            runButton.disabled = false;
+
+        }, 900);
+
+    });
+
+    // Выбор тарифа
+
+    document.querySelectorAll('.tariff-btn').forEach(button => {
+
+        button.addEventListener('click', () => {
+
+            document.getElementById('tariff').value =
+                button.dataset.tariff;
+
+        });
+
+    });
+
+    // Анимации при прокрутке
+
+    if ('IntersectionObserver' in window) {
+
+        document.documentElement.classList.add('js');
+
+        const observer = new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add('visible');
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.08
+        });
+
+        document.querySelectorAll('.reveal').forEach(element => {
+
+            observer.observe(element);
+
+        });
+
+    }
+
+    // Подготовка заявки через почтовое приложение
+
+    const form = document.getElementById('contactForm');
+
+    form.addEventListener('submit', event => {
+
+        event.preventDefault();
+
+        const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const tariff = document.getElementById('tariff').value;
+
+        const subject = encodeURIComponent(
+            'Заявка на курс JavaStart'
+        );
+
+        const message = encodeURIComponent(
+            `Здравствуйте! хочу записаться на курс Java.\n\n` +
+            `Имя: ${name}\n` +
+            `Телефон: ${phone}\n` +
+            `Email: ${email}\n` +
+            `Тариф: ${tariff}`
+        );
+
+        // Замените адрес на электронную почту вашей школы
+
+        const recipient = 'hello@example.com';
+
+        window.location.href =
+            `mailto:${recipient}?subject=${subject}&body=${message}`;
+
+        document.getElementById('formMessage').textContent =
+            'Подтвердите отправку письма в почтовом приложении.';
+
+    });
+
+</script>
+
+</body>
+</html>

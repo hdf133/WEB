@@ -1,0 +1,55 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #233047;
+  background: #f2f5f9;
+  font: 16px/1.6 Arial, sans-serif;
+}
+.page-header, .tasks { max-width: 960px; margin: 0 auto; }
+.page-header { padding: 48px 24px 20px; }
+.page-header h1 { margin: 4px 0; font-size: clamp(26px, 5vw, 38px); line-height: 1.2; }
+.page-header p { margin: 8px 0; color: #62718a; }
+.page-header .eyebrow { color: #315dc5; font-size: 13px; font-weight: bold; letter-spacing: .08em; text-transform: uppercase; }
+.tasks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 18px; padding: 16px 24px 48px; }
+.task { min-width: 0; padding: 22px 24px; background: white; border: 1px solid #e0e7f0; border-radius: 12px; }
+.task h3 { margin: 0 0 18px; color: #315dc5; font-size: 15px; }
+.task p { margin: 8px 0; }
+.task ul { margin: 0; padding-left: 24px; }
+a { color: #2459bf; }
+
+/* 1. Точка добавляется после текста каждого элемента. */
+.task-list li::after { content: "."; }
+
+/* 2. Счётчик автоматически нумерует заголовки. */
+.task-headings { counter-reset: heading; }
+.task-headings h2 { counter-increment: heading; margin: 8px 0; font-size: 18px; }
+.task-headings h2::before { content: counter(heading) ". "; }
+
+/* 3. Адрес появляется над ссылкой только при наведении. */
+.task-resources a { position: relative; display: inline-block; margin-right: 8px; }
+.task-resources a:hover::after {
+  content: attr(href);
+  position: absolute;
+  left: 50%; bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  color: white; background: #233047; border-radius: 4px;
+  white-space: nowrap; font-size: 12px; z-index: 1;
+}
+
+/* 4. Декоративные символы. */
+.subjects li::before { content: "★ "; color: #d09a19; }
+.subjects li::after { content: " ✓"; color: #21845b; }
+
+/* 5. Кавычки генерируются средствами CSS. */
+.quote::before { content: "«"; }
+.quote::after { content: "»"; }
+
+/* 6. Подпись после каждой ссылки на документ. */
+.task-documents a { display: block; width: fit-content; margin: 8px 0; }
+.task-documents a::after { content: " [Открыть]"; }
+
+/* 7. Отдельный счётчик для абзацев article. */
+.task-article article { counter-reset: paragraph; }
+.task-article article p { counter-increment: paragraph; }
+.task-article article p::before { content: counter(paragraph) ". "; }

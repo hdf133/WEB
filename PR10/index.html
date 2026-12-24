@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>ПР 10</title>
+<style>
+  body { font-family: Arial; padding: 20px; }
+  div, button, img { margin: 10px 0; transition: 0.3s; display: block; }
+  .a { width: 100px; height: 50px; background: red; }
+  .a:hover { width: 200px; }
+  .b { width: 80px; height: 80px; background: blue; }
+  .b:hover { transform: rotate(-90deg); }
+  .c:hover { transform: scale(1.5); }
+  .d { width: 80px; height: 50px; background: green; }
+  .d:hover { transform: translate(50px, 30px); }
+  .e { width: 120px; height: 50px; background: orange; }
+  .e:hover { transform: skewX(20deg); }
+  .f:hover { transform: scaleX(-1); }
+  .g { width: 100px; height: 60px; background: purple; }
+  .g:hover { transform: scale(0.5); }
+  .i { width: 150px; padding: 15px; border: 1px solid black; background: #eee; }
+  .i:hover { transform: rotate(180deg); }
+  .house { width: 140px; height: 150px; margin-top: 20px; }
+  .house div { margin: 0; }
+  .roof { width: 70px; height: 70px; background: brown; transform: translate(35px, 35px) rotate(45deg); }
+  .wall { width: 100px; height: 80px; background: #f2d194; transform: translate(20px, 0); }
+  .win { width: 25px; height: 25px; background: lightblue; transform: translate(32px, -60px); }
+  .door { width: 26px; height: 45px; background: #6b4423; transform: translate(78px, -70px); }
+</style>
+</head>
+<body>
+  1. <div class="a"></div>
+  2. <div class="b"></div>
+  3. <img class="c" src="pic.png" width="120" alt="картинка">
+  4. <div class="d"></div>
+  5. <div class="e"></div>
+  6. <button class="f">Нажми меня</button>
+  7. <div class="g"></div>
+  8. <button id="run" onmouseover="move()">Поймай меня</button>
+  9. <div class="i">Карточка с текстом</div>
+  10.
+  <div class="house">
+    <div class="roof"></div>
+    <div class="wall"></div>
+    <div class="win"></div>
+    <div class="door"></div>
+  </div>
+<script>
+  function move() {
+    let b = document.getElementById("run");
+    b.style.position = "fixed";
+    b.style.left = Math.random() * 80 + "%";
+    b.style.top = Math.random() * 80 + "%";
+  }
+</script>
+</body>
+</html>
