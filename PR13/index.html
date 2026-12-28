@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>ПР 13</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header, footer, nav, main, aside {
+    border: 1px solid black;
+    padding: 5px;
+  }
+  header { height: 100px; }
+  footer { height: 50px; }
+  .box {
+    display: flex;
+    flex: 1;
+  }
+  nav, aside { width: 20%; }
+  main { flex: 1; }
+</style>
+</head>
+<body>
+  <header>Header</header>
+  <div class="box">
+    <nav>Navigation</nav>
+    <main>Content</main>
+    <aside>Sidebar</aside>
+  </div>
+  <footer>Footer</footer>
+</body>
+</html>
